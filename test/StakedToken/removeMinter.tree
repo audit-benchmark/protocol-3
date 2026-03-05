@@ -1,0 +1,5 @@
+StakedToken.removeMinter
+├── When sender has the FACTORY_ROLE
+│   ├── It should remove the MINTER_ROLE from the specified address
+└── When sender does not have the FACTORY_ROLE
+    └── It should revert with error

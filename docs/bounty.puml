@@ -1,0 +1,57 @@
+@startuml
+
+state init  <<start>>
+state mainChoice <<choice>>
+
+state "CREATED" as Created
+state "ACCEPTED" as Accepted
+state "CLOSED" as Closed
+
+state "MISSED" as Ignored
+state "SLASHED_MISSED" as Slashed_Missed
+state "SLASHED_ACCEPTED" as Slashed_Accepted
+state "SLASHED_REJECTED" as Slashed_Rejected
+
+state "REJECTED" as Rejected
+
+state "DISPUTED" as Appealed
+state "DAO_REVIEW" as DAO_REVIEW
+
+state "EXTENSION_REQUESTED" as Extension_Requested
+
+state "WITHDRAWN" as Withdrawn
+
+init  --> Created: bonds and requests bounty
+
+Created --> mainChoice
+mainChoice --> Accepted: Approve
+mainChoice --> Ignored: Timeout
+mainChoice --> Rejected: Decline
+
+Accepted --> Slashed_Accepted: Slash
+Slashed_Accepted --> Closed: Terminal
+
+Ignored --> Slashed_Missed: Slash
+Slashed_Missed --> Closed: Terminal
+
+Rejected --> Slashed_Rejected: Slash
+Slashed_Rejected --> Closed: Terminal
+
+
+Created --> Withdrawn: Withdraw Report
+Appealed --> Withdrawn: Withdraw Report
+DAO_REVIEW --> Withdrawn: Withdraw Report
+Withdrawn --> Slashed_Rejected: Slash
+
+Rejected --> Appealed: Appeal bounty Rejected
+Appealed --> mainChoice: Re-Evaluate
+
+mainChoice --> Extension_Requested: Request Extension
+Extension_Requested --> mainChoice: Extension Granted
+Appealed --> DAO_REVIEW: Excalate to DAO
+Appealed --> Ignored: Timeout
+
+DAO_REVIEW --> Accepted: Approve
+DAO_REVIEW --> Rejected: Decline
+
+@enduml

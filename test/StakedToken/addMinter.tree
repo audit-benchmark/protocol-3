@@ -1,0 +1,5 @@
+StakedToken.addMinter
+├── When sender has the FACTORY_ROLE
+│   └── It should grant the MINTER_ROLE to the specified address
+└── When sender does not have the FACTORY_ROLE
+    └── It should revert with error

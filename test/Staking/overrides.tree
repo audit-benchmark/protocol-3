@@ -1,0 +1,16 @@
+Overrides
+├── It should revent when calling Staking mint
+├── Given a staker has a balance of lp tokens
+│   ├── When calling Staking transferFrom
+│   │   └── It should revent
+│   └── When calling Staking transfer
+│       └── It should revent
+├── Given a staker has a balance of StToken tokens
+│   ├── When calling StToken transferFrom
+│   │   └── It should revent
+│   └── When calling StToken transfer
+│       └── It should revent
+└── Given a caller does not have the minter role
+    └── When calling StToken mintTo
+        └── It should revert
+

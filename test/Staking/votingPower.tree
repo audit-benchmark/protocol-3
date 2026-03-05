@@ -1,0 +1,15 @@
+
+DepositsInAllAt50Percent
+├── Given distributor starts with 10000 ether token
+│   └── Given Alice AND Bob has deposited 25 into Staking AND StakingB
+│       └── When voting power of Alice is checked
+│       │   └── It should return 50, indicating Alice has 50 percent voting power
+│       ├── It should set the length of Alice's Staking contracts to 2
+│       ├── When Alice queues a withdrawal of 25
+│       │   └── It should set the length of Alice's Staking contracts to 1
+│       └── When Alice queues a withdrawalB of 25
+│           └── It should set the length of Alice's Staking contracts to 0
+└── Given distributor starts with 100 token
+    └── Given Alice has deposited 10 into Staking AND StakingB
+        └── When staking is slashed by 5 by the bountyManager
+            └── It should set Alice's voting power to 15 percent

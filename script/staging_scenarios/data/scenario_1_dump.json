@@ -1,0 +1,130 @@
+{
+  "alice": {
+    "project_1": {
+      "balanceOf": 150000000000000000000,
+      "balanceOfToAssets": 150000000000000000000,
+      "claimableRewards": 0,
+      "queuedBalanceOf": 0,
+      "queuedBalanceOfToAssets": 0,
+      "unqueuedBalanceOf": 150000000000000000000,
+      "unqueuedBalanceOfToAssets": 150000000000000000000
+    },
+    "project_2": {
+      "balanceOf": 100000000000000000000,
+      "balanceOfToAssets": 100000000000000000000,
+      "claimableRewards": 0,
+      "queuedBalanceOf": 0,
+      "queuedBalanceOfToAssets": 0,
+      "unqueuedBalanceOf": 100000000000000000000,
+      "unqueuedBalanceOfToAssets": 100000000000000000000
+    }
+  },
+  "bob": {
+    "project_1": {
+      "balanceOf": 200000000000000000000,
+      "balanceOfToAssets": 200000000000000000000,
+      "claimableRewards": 0,
+      "queuedBalanceOf": 0,
+      "queuedBalanceOfToAssets": 0,
+      "unqueuedBalanceOf": 200000000000000000000,
+      "unqueuedBalanceOfToAssets": 200000000000000000000
+    },
+    "project_2": {
+      "balanceOf": 0,
+      "balanceOfToAssets": 0,
+      "claimableRewards": 0,
+      "queuedBalanceOf": 0,
+      "queuedBalanceOfToAssets": 0,
+      "unqueuedBalanceOf": 0,
+      "unqueuedBalanceOfToAssets": 0
+    }
+  },
+  "charlie": {
+    "project_1": {
+      "balanceOf": 50000000000000000000,
+      "balanceOfToAssets": 50000000000000000000,
+      "claimableRewards": 0,
+      "queuedBalanceOf": 0,
+      "queuedBalanceOfToAssets": 0,
+      "unqueuedBalanceOf": 50000000000000000000,
+      "unqueuedBalanceOfToAssets": 50000000000000000000
+    },
+    "project_2": {
+      "balanceOf": 100000000000000000000,
+      "balanceOfToAssets": 100000000000000000000,
+      "claimableRewards": 0,
+      "queuedBalanceOf": 0,
+      "queuedBalanceOfToAssets": 0,
+      "unqueuedBalanceOf": 100000000000000000000,
+      "unqueuedBalanceOfToAssets": 100000000000000000000
+    }
+  },
+  "globalValues": {
+    "project_1": {
+      "accRewardsPerShare": 0,
+      "totalAssets": 450000000000000000000,
+      "totalClaimedRewards": 0,
+      "totalDeposited": 450000000000000000000,
+      "totalPulledRewards": 0,
+      "totalQueuedShares": 0,
+      "totalQueuedSharesToAssets": 0,
+      "totalSlashed": 0,
+      "totalSupply": 450000000000000000000,
+      "totalUnquedShares": 450000000000000000000,
+      "totalUnquedSharesToAssets": 450000000000000000000
+    },
+    "project_2": {
+      "accRewardsPerShare": 0,
+      "totalAssets": 200000000000000000000,
+      "totalClaimedRewards": 0,
+      "totalDeposited": 200000000000000000000,
+      "totalPulledRewards": 0,
+      "totalQueuedShares": 0,
+      "totalQueuedSharesToAssets": 0,
+      "totalSlashed": 0,
+      "totalSupply": 200000000000000000000,
+      "totalUnquedShares": 200000000000000000000,
+      "totalUnquedSharesToAssets": 200000000000000000000
+    }
+  },
+  "project1Treasury": {
+    "project_1": {
+      "balanceOf": 50000000000000000000,
+      "balanceOfToAssets": 50000000000000000000,
+      "claimableRewards": 0,
+      "queuedBalanceOf": 0,
+      "queuedBalanceOfToAssets": 0,
+      "unqueuedBalanceOf": 50000000000000000000,
+      "unqueuedBalanceOfToAssets": 50000000000000000000
+    },
+    "project_2": {
+      "balanceOf": 0,
+      "balanceOfToAssets": 0,
+      "claimableRewards": 0,
+      "queuedBalanceOf": 0,
+      "queuedBalanceOfToAssets": 0,
+      "unqueuedBalanceOf": 0,
+      "unqueuedBalanceOfToAssets": 0
+    }
+  },
+  "project2Treasury": {
+    "project_1": {
+      "balanceOf": 0,
+      "balanceOfToAssets": 0,
+      "claimableRewards": 0,
+      "queuedBalanceOf": 0,
+      "queuedBalanceOfToAssets": 0,
+      "unqueuedBalanceOf": 0,
+      "unqueuedBalanceOfToAssets": 0
+    },
+    "project_2": {
+      "balanceOf": 0,
+      "balanceOfToAssets": 0,
+      "claimableRewards": 0,
+      "queuedBalanceOf": 0,
+      "queuedBalanceOfToAssets": 0,
+      "unqueuedBalanceOf": 0,
+      "unqueuedBalanceOfToAssets": 0
+    }
+  }
+}

@@ -1,0 +1,7 @@
+@prb/test/=lib/prb-test/src/
+@solady/=lib/solady/src/
+@openzeppelin/=lib/openzeppelin-contracts/contracts/
+@openzeppelin-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/
+@safe-contracts/=lib/safe-contracts/contracts/
+forge-std/=lib/forge-std/src/
+src/=src/

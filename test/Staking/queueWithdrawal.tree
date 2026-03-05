@@ -1,0 +1,22 @@
+QueueWithdrawal
+└── Given a staker has deposited
+    └── Given rewards have been pulled
+        ├── When sender is not the staker
+        │   └── It should revert
+        └── When sender is the staker
+            ├── When sender approves stToken
+            │   ├── When unqueued balance is lower than previewWithdraw
+            │   │   └── It should revert
+            │   ├── When unqueued balance is greater than or equal to previewWithdraw
+            │   │   ├── It should update rewardDebt
+            │   │   ├── It should update unqueuedBalanceOf
+            │   │   ├── It should not update shares balanceOf
+            │   │   ├── It should update currentQueuedAmount
+            │   │   ├── It should update checkpoints length
+            │   │   ├── It should update _totalQueuedShares
+            │   │   ├── It should burn stToken
+            │   │   └── It should emit LogQueueWithdrawal
+            │   └── When a slashing event had occured
+            │       └── It should burn extra stToken
+            └── When sender does not approve stToken
+                └── It should revert

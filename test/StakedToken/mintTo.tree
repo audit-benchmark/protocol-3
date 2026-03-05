@@ -1,0 +1,6 @@
+StakedToken.mintTo
+└── Given StakedToken is deployed
+    ├── When sender has the MINTER_ROLE
+    │   └── It should mint the specified amount to the account
+    └── When sender does not have the MINTER_ROLE
+        └── It should revert with error

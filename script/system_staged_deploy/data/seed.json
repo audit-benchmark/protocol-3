@@ -1,0 +1,10 @@
+{
+  "seed": "0xFe57bc51003319a706a81f8d7a5192BC82e565c122cc6b5DE6Ee63919396b75E",
+  "opsDeployer0": "0x7EA54F91D98ad47edF29dF85922C16A397BBCabE",
+  "opsDeployer1": "0x7EA4437714cE0440B920aBb4F894b53df37e3Ccb",
+  "distributorOwner": "0x7EA1E0BD0E119D88c5e90B30a3B619E9794a3Ba5",
+  "lockPeriod": 432000,
+  "deployKeyIsInitialGovernor": true,
+  "tokenTreasuryMultisig": "0x9AB783C89A320E81bdf29cBDc648b7E43D9cB985",
+  "initialGovernor": "0x38d57E70513503c851F0A997fc1C8Ab41CD2Fca2"
+}

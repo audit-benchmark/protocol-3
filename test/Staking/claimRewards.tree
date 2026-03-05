@@ -1,0 +1,23 @@
+ClaimRewards
+└── Given a staker has deposited
+    ├── Given rewards have been pulled
+    │   ├── When the staker claims rewards
+    │   │   ├── It transfers the rewards to the staker
+    │   │   └── It emits a `LogClaimRewards` event
+    │   ├── When slashing of half occurs
+    │   │   └── It has no effect on unclaimed rewards
+    │   ├── When slashing of all occurs
+    │   │   └── It has no effect on unclaimed rewards
+    │   ├── When a staker deposits after rewards have been pulled
+    │   │   └── It does not transfer rewards
+    │   └── When the staker queues a withdrawal
+    │       └── When a second staker deposits
+    │           ├── When the first staker claims rewards
+    │           │   └── It transfers the rewards to the first staker
+    │           ├── When the second staker claims rewards
+    │           │   └── It does not transfer the rewards to the second staker
+    │           └── When new rewards are pulled
+    │               └── It allocates the rewards to the second staker only
+    └── Given no rewards have been pulled
+        └── When the staker attempts to claim rewards
+            └── It does not transfer anything when claimed

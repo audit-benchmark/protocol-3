@@ -1,0 +1,19 @@
+PullRewards
+├── Given Distributor has assets to distribute
+│   ├── Given a staker has deposited assets
+│   │   ├── When a valid distributor address is used to pull rewards
+│   │   │   ├── It reduces the distributor's token balance by the `amount`
+│   │   │   ├── It increases `_totalPulledRewards` by the `amount`
+│   │   │   ├── It emits a `LogRewardUpdate` event with the distributor the amount and the proof
+│   │   │   ├── It returns the `totalManagedAssets`
+│   │   │   ├── It increases _accRewardsPerShare
+│   │   │   └── It Increases Staker's claimable rewards
+│   │   ├── When half the assets have been slashed
+│   │   │   ├── It returns the `totalManagedAssets`
+│   │   │   └── It Increases Staker's claimable rewards
+│   │   └── When a distributor pulls rewards multiple times
+│   │       └── It should increase the `_totalPulledRewards`
+│   └── Given no staker has deposited assets
+│       └── It should revert with `ZeroTotalSupply` error
+└── Given the distributor has no assets to distribute
+    └── It should revert with `TransferFailed` error

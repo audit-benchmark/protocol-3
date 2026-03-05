@@ -1,0 +1,67 @@
+@startuml
+
+' Signers
+actor "Alice Signer" as alice
+actor "Alice Signer Prime" as alice_prime
+actor "Bob Signer" as bob
+actor "Bob Signer Prime" as bob_prime
+
+' System Components
+participant "Safe SDK" as safe_sdk
+participant "Safe API" as safe_api
+participant "AA Entrypoint" as aa_entrypoint
+participant "AA Bundler" as aa_bundler
+
+' Accounts
+participant "Treasury Safe" as treasury_safe
+participant "Alice AA" as alice_aa
+
+
+
+group Prepare Treasury Safe Transaction
+
+    group Alice AA Signing of Treasury Tx
+        alice -> safe_sdk: createTransaction
+        alice -> safe_sdk: signTransactionHash
+        alice -> safe_sdk: proposeTransaction
+        safe_sdk -> safe_api: proposeTransaction
+        alice_prime -> safe_sdk: getPendingTransactions
+        safe_sdk -> safe_api: getPendingTransactions
+        alice_prime -> safe_sdk: signTransactionHash
+        alice_prime -> safe_sdk: confirmTransaction
+        safe_sdk -> safe_api: confirmTransaction
+    end
+
+    group Bob AA Signing of Treasury Tx
+        bob -> safe_sdk: getPendingTransactions
+        safe_sdk -> safe_api: getPendingTransactions
+        bob -> safe_sdk: signTransactionHash
+        bob -> safe_sdk: confirmTransaction
+        safe_sdk -> safe_api: confirmTransaction
+        bob_prime -> safe_sdk: getPendingTransactions
+        safe_sdk -> safe_api: getPendingTransactions
+        bob_prime -> safe_sdk: signTransactionHash
+        bob_prime -> safe_sdk: confirmTransaction
+        safe_sdk -> safe_api: confirmTransaction
+    end
+
+end
+
+group Process AA Transaction
+    alice -> safe_sdk: getPendingTransactions from Alice's AA
+    safe_sdk -> safe_api: getPendingTransactions from Alice's AA
+    alice -> safe_sdk: getPendingTransactions from Bob's AA
+    safe_sdk -> safe_api: getPendingTransactions from Bob's AA
+    alice -> safe_sdk: createTransaction (using signatures from Alice and Bob's AA accounts)
+    alice -> safe_sdk: signTransactionHash
+    alice -> safe_sdk: proposeTransaction
+    safe_sdk -> safe_api: proposeTransaction
+    alice_prime -> safe_sdk: getPendingTransactions
+    safe_sdk -> safe_api: getPendingTransactions
+    alice_prime -> safe_sdk: signTransactionHash
+    alice_prime -> aa_bundler: sendUserOperation
+    aa_bundler -> aa_entrypoint: handleOps
+    aa_entrypoint -> alice_aa: execute
+    alice_aa -> treasury_safe: execTransaction
+end
+@enduml

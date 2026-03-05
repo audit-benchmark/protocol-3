@@ -1,0 +1,25 @@
+Deposit
+├── Given a Staker Account has Token to deposit
+│   └── When the amount is not zero and the recipient is not the zero address
+│   │    ├── It should increase staker's `Staking` balance
+│   │    ├── It should increase staker's `stakedToken` balance
+│   │    ├── It should decrease staker's `token` balance
+│   │    ├── It should increase `stakedToken` `totalSupply`
+│   │    ├── It should increase `Staking` `totalSupply`
+│   │    ├── It should increase `Staking` `totalAssets`
+│   │    ├── It should increase `Staking` `totalDeposits
+│   │    ├── It should increase `maxWithdrawal`
+│   │    ├── It should emit a `Deposit` event
+│   │    ├── It should not increase rewardDebt as no pull has occured
+│   │    ├── When depositing after a pull has already occured
+│   │    │   └── It should increase the `rewardDebt` of the recipient
+│   │    └── When depositing before a pull has occured
+│   │        └── It should not increase the `rewardDebt` of the recipient
+│   ├── When the recipient is the zeroAddress
+│   │   └── It should revert with a `ZeroAddress` error
+│   ├── When Depositing without allowance
+│   │   └── It should revert with a `TransferFromFailed` error
+│   └──  When the amount is zero
+│       └── It should NOT revert
+└── When Depositing without Token
+    └── It should revert with a `TransferFromFailed` error

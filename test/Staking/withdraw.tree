@@ -1,0 +1,31 @@
+Withdraw
+.
+└── Given a staker has deposited
+    ├── Given a staker has queued a withdrawal
+    │   ├── When they wait for the withdrawal period to pass
+    │   │   ├── When they withdraw a partial amount
+    │   │   │   ├── It logs a Withdrawal event
+    │   │   │   ├── It increases the staker's token balance
+    │   │   │   ├── It decreases the staker's staked balance
+    │   │   │   ├── It decreases the staker's queued balance
+    │   │   │   ├── It decreases the staking total supply
+    │   │   │   ├── It decreases the totalDeposits
+    │   │   │   ├── It does not update the checkpoint length
+    │   │   │   ├── It decreases the totalQueuedShares
+    │   │   │   └── It updates the earliestValidIndex
+    │   │   ├── When they withdraw the full amount
+    │   │   │   ├── It logs a Withdrawal event
+    │   │   │   ├── It increases the staker's token balance
+    │   │   │   ├── It decreases the staker's staked balance
+    │   │   │   ├── It decreases the staker's queued balance
+    │   │   │   ├── It decreases the staking total supply
+    │   │   │   ├── It decreases the totalDeposits
+    │   │   │   ├── It does not update the checkpoint length
+    │   │   │   ├── It decreases the totalQueuedShares
+    │   │   │   └── It updates the earliestValidIndex
+    │   │   └── When they previously queued and withdrew fully but did not queue again
+    │   │       └── It reverts
+    │   └── When they do not wait for the withdrawal period to pass
+    │       └── It reverts
+    └── When they do not queue a withdrawal
+        └── It reverts

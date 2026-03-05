@@ -1,0 +1,52 @@
+### factory proxy
+
+forge verify-contract --verifier-url https://api-sepolia.basescan.org/api --constructor-args
+000000000000000000000000b8550af988da4c0382705ad7f3577093b2ceed0400000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000
+0x5911CDC73325d3fb3208b8D93FF44E0CFc3dC438 ERC1967Proxy --chain 84532
+
+### registry proxy
+
+forge verify-contract --verifier-url https://api-sepolia.basescan.org/api --constructor-args
+0000000000000000000000005911cdc73325d3fb3208b8d93ff44e0cfc3dc43800000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000064c0c53b8b00000000000000000000000087c51cd469a0e1e2af0e0e597fd88d9ae4baa967000000000000000000000000a8cb1964ea7f9674ac6ec2bc87d386380be264f800000000000000000000000038d57e70513503c851f0a997fc1c8ab41cd2fca200000000000000000000000000000000000000000000000000000000
+0x69C66fBA5Aad4385d3AC19eab751D2B3BB5A2769 BeaconProxy --chain 84532
+
+### distributor
+
+forge verify-contract 0xB0c2AFc640a59e07e2229C010f2cb6e7C0B6eFf7 Distributor --verifier-url
+https://api-sepolia.basescan.org/api --constructor-args
+00000000000000000000000087c51cd469a0e1e2af0e0e597fd88d9ae4baa96700000000000000000000000098c58e15fd982381df253268f13e56edb641b6b200000000000000000000000069c66fba5aad4385d3ac19eab751d2b3bb5a276900000000000000000000000038d57e70513503c851f0a997fc1c8ab41cd2fca2
+--chain 84532
+
+### burn escrow
+
+forge verify-contract 0x98C58e15fd982381DF253268F13e56edb641b6B2 BurnEscrow --verifier-url
+https://api-sepolia.basescan.org/api --constructor-args 00000000000000000000000087c51cd469a0e1e2af0e0e597fd88d9ae4baa967
+--chain 84532
+
+### token
+
+forge verify-contract 0x87C51CD469A0E1E2aF0e0e597fD88D9Ae4BaA967 Token --verifier-url https://api-sepolia.basescan.org/api
+--constructor-args 0000000000000000000000009ab783c89a320e81bdf29cbdc648b7e43d9cb985 --chain 84532
+
+### staking implementation
+
+forge verify-contract 0x8800B6B56339dAf4868dCA1977ad42486D2F0f84 StakedToken --verifier-url
+https://api-sepolia.basescan.org/api --chain 84532
+
+### factory implementation
+
+forge verify-contract 0x55a0b2654BC5f9eCf2d65072d03A701490Ea00b5 Factory --constructor-args
+00000000000000000000000087c51cd469a0e1e2af0e0e597fd88d9ae4baa96700000000000000000000000038d57e70513503c851f0a997fc1c8ab41cd2fca20000000000000000000000004e1dcf7ad4e460cfd30791ccc4f9c8a4f820ec6700000000000000000000000029fcb43b46531bca003ddc8fcb67ffe91900c762000000000000000000000000fd0732dc9e303f09fcef3a7388ad10a83459ec99
+--verifier-url https://api-sepolia.basescan.org/api --chain 84532
+
+### registry implementation
+
+forge verify-contract 0xcD1b83EE0e8e243FB759b4DfcC4adAbA844F2e01 Registry --verifier-url
+https://api-sepolia.basescan.org/api --chain 84532
+
+### stToken implementation
+
+forge verify-contract 0x8800B6B56339dAf4868dCA1977ad42486D2F0f84 StakedToken --verifier-url
+https://api-sepolia.basescan.org/api --chain 84532
+
+forge verify-check --chain-id 84532 c1dxizfrntkiym7pwhsmhsmqp3ufnedmgsgqntaudd3uwe1rhu ${API_KEY_ETHERSCAN}

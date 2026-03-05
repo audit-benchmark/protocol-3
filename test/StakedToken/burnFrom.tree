@@ -1,0 +1,7 @@
+StakedToken.burnFrom
+├── When sender has the MINTER_ROLE
+│   ├── When the account is not the caller
+│   │   └── It should decrease the allowance of the caller by the amount
+│   └── It should burn the specified amount from the account
+└── When sender does not have the MINTER_ROLE
+    └── It should revert with error
